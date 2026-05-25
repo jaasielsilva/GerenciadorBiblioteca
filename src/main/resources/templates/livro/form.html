@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: mainLayout(${id} ? 'Editar Livro' : 'Novo Livro', ~{::section})}">
+<head></head>
+<body>
+    <section>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header text-white" th:classappend="${id} ? 'bg-warning' : 'bg-info'">
+                        <h4 class="mb-0">
+                            <i class="bi me-2" th:classappend="${id} ? 'bi-pencil-square' : 'bi-plus-square'"></i>
+                            <span th:text="${id} ? 'Editar Livro' : 'Cadastrar Livro'">Livro</span>
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="${id} ? @{/livros/{id}(id=${id})} : @{/livros}" 
+                              th:object="${livro}" method="post" class="needs-validation">
+                            
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="titulo" class="form-label fw-bold">Título *</label>
+                                    <input type="text" id="titulo" th:field="*{titulo}" 
+                                           class="form-control" th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid' : ''"
+                                           placeholder="Digite o título do livro">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="isbn" class="form-label fw-bold">ISBN *</label>
+                                    <input type="text" id="isbn" th:field="*{isbn}" 
+                                           class="form-control" th:classappend="${#fields.hasErrors('isbn')} ? 'is-invalid' : ''"
+                                           placeholder="Ex: 978-3-16-148410-0">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="anoPublicacao" class="form-label fw-bold">Ano de Publicação *</label>
+                                    <input type="number" id="anoPublicacao" th:field="*{anoPublicacao}" 
+                                           class="form-control" th:classappend="${#fields.hasErrors('anoPublicacao')} ? 'is-invalid' : ''"
+                                           placeholder="Ex: 2023">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('anoPublicacao')}" th:errors="*{anoPublicacao}"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="autorId" class="form-label fw-bold">Autor *</label>
+                                <select id="autorId" th:field="*{autorId}" 
+                                        class="form-select" th:classappend="${#fields.hasErrors('autorId')} ? 'is-invalid' : ''">
+                                    <option value="">Selecione um autor...</option>
+                                    <option th:each="autor : ${autores}" 
+                                            th:value="${autor.id}" 
+                                            th:text="${autor.nome}">Autor</option>
+                                </select>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('autorId')}" th:errors="*{autorId}"></div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a th:href="@{/livros}" class="btn btn-outline-secondary me-md-2">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn text-white btn-lg px-5" th:classappend="${id} ? 'bg-warning' : 'bg-info'">
+                                    <i class="bi bi-check-lg me-1"></i>Salvar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

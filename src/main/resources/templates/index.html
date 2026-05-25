@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: mainLayout('Início', ~{::section})}">
+<head></head>
+<body>
+    <section>
+        <div class="p-5 mb-4 bg-light rounded-3 border text-center">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">📚 Sistema de Biblioteca</h1>
+                <p class="col-md-12 fs-4">Gerencie seu acervo de livros, autores e empréstimos com facilidade e elegância.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+            <div class="col">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-primary bg-gradient text-white mb-3 rounded-circle mx-auto">
+                            <i class="bi bi-person-fill fs-2"></i>
+                        </div>
+                        <h2>Autores</h2>
+                        <p>Cadastre e visualize os escritores que compõem seu acervo.</p>
+                        <a th:href="@{/autores}" class="btn btn-primary">
+                            Ver Autores
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 shadow-sm border-info">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-info bg-gradient text-white mb-3 rounded-circle mx-auto">
+                            <i class="bi bi-journal-bookmark-fill fs-2"></i>
+                        </div>
+                        <h2>Livros</h2>
+                        <p>Gerencie todos os títulos, ISBNs e anos de publicação.</p>
+                        <a th:href="@{/livros}" class="btn btn-info text-white">
+                            Ver Livros
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 shadow-sm border-warning">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-warning bg-gradient text-white mb-3 rounded-circle mx-auto">
+                            <i class="bi bi-calendar-check-fill fs-2"></i>
+                        </div>
+                        <h2>Empréstimos</h2>
+                        <p>Controle as retiradas e devoluções de livros pelos usuários.</p>
+                        <a th:href="@{/emprestimos}" class="btn btn-warning text-white">
+                            Ver Empréstimos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

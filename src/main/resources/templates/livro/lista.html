@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: mainLayout('Lista de Livros', ~{::section})}">
+
+<head></head>
+
+<body>
+    <section>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">
+                <i class="bi bi-book me-2 text-info"></i>Livros
+            </h2>
+            <div>
+                <a th:href="@{/livros}" class="btn btn-outline-secondary me-2">
+                    <i class="bi bi-filter"></i> Todos
+                </a>
+                <a th:href="@{/livros/novo}" class="btn btn-info text-white">
+                    <i class="bi bi-plus-lg me-1"></i>Novo Livro
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">ID</th>
+                                <th>Título</th>
+                                <th>ISBN</th>
+                                <th>Ano</th>
+                                <th>Autor</th>
+                                <th>Status</th>
+                                <th class="text-end pe-3">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="livro : ${livros}">
+                                <td class="ps-3" th:text="${livro.id}">1</td>
+                                <td>
+                                    <span class="fw-bold" th:text="${livro.titulo}">Título do Livro</span>
+                                </td>
+                                <td th:text="${livro.isbn}">123456789</td>
+                                <td th:text="${livro.anoPublicacao}">2023</td>
+                                <td>
+                                    <a th:href="@{/autores/{id}(id=${livro.autor.id})}" class="text-decoration-none"
+                                        th:text="${livro.autor.nome}">
+                                        Nome do Autor
+                                    </a>
+                                </td>
+                                <td>
+                                    <span th:if="${livro.disponivel}" class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Disponível
+                                    </span>
+                                    <span th:unless="${livro.disponivel}" class="badge bg-danger">
+                                        <i class="bi bi-x-circle me-1"></i>Indisponível
+                                    </span>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="btn-group btn-group-sm">
+                                        <a th:href="@{/livros/{id}(id=${livro.id})}" class="btn btn-outline-info"
+                                            title="Visualizar">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a th:href="@{/livros/{id}/editar(id=${livro.id})}"
+                                            class="btn btn-outline-warning" title="Editar">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                            th:data-bs-target="'#deleteModal' + ${livro.id}" title="Excluir">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Modal de Exclusão -->
+                                    <div class="modal fade text-start" th:id="'deleteModal' + ${livro.id}" tabindex="-1"
+                                        aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Confirmar Exclusão</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Deseja realmente excluir o livro <strong
+                                                        th:text="${livro.titulo}"></strong>?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+                                                    <a th:href="@{/livros/{id}/deletar(id=${livro.id})}"
+                                                        class="btn btn-danger">Excluir</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(livros)}">
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    <i class="bi bi-info-circle me-2"></i>Nenhum livro encontrado.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/}" class="btn btn-link text-decoration-none p-0">
+                <i class="bi bi-arrow-left me-1"></i>Voltar ao Início
+            </a>
+        </div>
+    </section>
+</body>
+
+</html>

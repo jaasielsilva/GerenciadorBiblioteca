@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: mainLayout(${id} ? 'Editar Autor' : 'Novo Autor', ~{::section})}">
+<head></head>
+<body>
+    <section>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header text-white" th:classappend="${id} ? 'bg-warning' : 'bg-primary'">
+                        <h4 class="mb-0">
+                            <i class="bi me-2" th:classappend="${id} ? 'bi-pencil-square' : 'bi-person-plus'"></i>
+                            <span th:text="${id} ? 'Editar Autor' : 'Cadastrar Autor'">Autor</span>
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="${id} ? @{/autores/{id}(id=${id})} : @{/autores}" 
+                              th:object="${autor}" method="post" class="needs-validation">
+                            
+                            <div class="mb-3">
+                                <label for="nome" class="form-label fw-bold">Nome completo *</label>
+                                <input type="text" id="nome" th:field="*{nome}" 
+                                       class="form-control" th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid' : ''"
+                                       placeholder="Digite o nome do autor">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nacionalidade" class="form-label fw-bold">Nacionalidade</label>
+                                <input type="text" id="nacionalidade" th:field="*{nacionalidade}" 
+                                       class="form-control" th:classappend="${#fields.hasErrors('nacionalidade')} ? 'is-invalid' : ''"
+                                       placeholder="Ex: Brasileiro">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('nacionalidade')}" th:errors="*{nacionalidade}"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="dataNascimento" class="form-label fw-bold">Data de Nascimento</label>
+                                <input type="date" id="dataNascimento" th:field="*{dataNascimento}" 
+                                       class="form-control" th:classappend="${#fields.hasErrors('dataNascimento')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('dataNascimento')}" th:errors="*{dataNascimento}"></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-lg" th:classappend="${id} ? 'btn-warning' : 'btn-primary'">
+                                    <i class="bi bi-check-lg me-1"></i>Salvar Autor
+                                </button>
+                                <a th:href="@{/autores}" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

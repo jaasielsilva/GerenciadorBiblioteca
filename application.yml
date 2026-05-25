@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: biblioteca-api
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/biblioteca_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Sao_Paulo&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=CONVERT_TO_NULL
+    username: root
+    password: 12345
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN:}
+  chat:
+    id: ${TELEGRAM_CHAT_ID:}

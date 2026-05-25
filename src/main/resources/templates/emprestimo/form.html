@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: mainLayout('Novo Empréstimo', ~{::section})}">
+
+<head></head>
+
+<body>
+    <section>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0"><i class="bi bi-send-fill me-2"></i>Realizar Empréstimo</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/emprestimos}" th:object="${emprestimo}" method="post"
+                            class="needs-validation">
+
+                            <div class="mb-3">
+                                <label for="livroId" class="form-label fw-bold">Livro *</label>
+                                <select id="livroId" th:field="*{livroId}" class="form-select"
+                                    th:classappend="${#fields.hasErrors('livroId')} ? 'is-invalid' : ''">
+                                    <option value="">Selecione um livro disponível...</option>
+                                    <option th:each="livro : ${livros}" th:if="${livro.disponivel}"
+                                        th:value="${livro.id}" th:text="${livro.titulo} + ' (' + ${livro.isbn} + ')'">
+                                        Livro</option>
+                                </select>
+                                <div class="form-text text-success small">
+                                    <i class="bi bi-info-circle me-1"></i>Somente livros disponíveis são listados.
+                                </div>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('livroId')}"
+                                    th:errors="*{livroId}"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="nomeCliente" class="form-label fw-bold">Nome do Cliente *</label>
+                                <input type="text" id="nomeCliente" th:field="*{nomeCliente}" class="form-control"
+                                    th:classappend="${#fields.hasErrors('nomeCliente')} ? 'is-invalid' : ''"
+                                    placeholder="Digite o nome de quem está retirando">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('nomeCliente')}"
+                                    th:errors="*{nomeCliente}"></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-warning btn-lg text-dark fw-bold">
+                                    <i class="bi bi-send-check me-1"></i>Confirmar Empréstimo
+                                </button>
+                                <a th:href="@{/emprestimos}" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

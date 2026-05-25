@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/layout :: mainLayout('Detalhes do Autor', ~{::section})}">
+
+<head></head>
+
+<body>
+    <section>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-info text-white d-flex align-items-center">
+                        <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>Detalhes do Autor</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold">ID:</div>
+                            <div class="col-sm-8 text-muted" th:text="${autor.id}">1</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold">Nome:</div>
+                            <div class="col-sm-8" th:text="${autor.nome}">Nome do Autor</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold">Nacionalidade:</div>
+                            <div class="col-sm-8">
+                                <span class="badge bg-secondary"
+                                    th:text="${autor.nacionalidade} ?: 'Não informada'">Nacionalidade</span>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold">Data Nascimento:</div>
+                            <div class="col-sm-8" th:text="${autor.dataNascimento} ?: 'Não informada'">01/01/1900</div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 pb-4">
+                        <div class="d-grid">
+                            <a th:href="@{/autores}" class="btn btn-outline-primary">
+                                <i class="bi bi-arrow-left me-1"></i>Voltar à Lista
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

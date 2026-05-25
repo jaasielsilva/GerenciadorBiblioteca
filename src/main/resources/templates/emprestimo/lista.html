@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/layout :: mainLayout('Lista de Empréstimos', ~{::section})}">
+
+<head></head>
+
+<body>
+    <section>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">
+                <i class="bi bi-calendar-event me-2 text-warning"></i>Empréstimos
+            </h2>
+            <div>
+                <div class="btn-group me-2 shadow-sm">
+                    <a th:href="@{/emprestimos}" class="btn btn-outline-secondary btn-sm">Todos</a>
+                    <a th:href="@{/emprestimos?devolvido=false}" class="btn btn-outline-secondary btn-sm">Pendentes</a>
+                    <a th:href="@{/emprestimos?devolvido=true}" class="btn btn-outline-secondary btn-sm">Devolvidos</a>
+                </div>
+                <a th:href="@{/emprestimos/novo}" class="btn btn-warning text-white">
+                    <i class="bi bi-plus-lg me-1"></i>Novo Empréstimo
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">ID</th>
+                                <th>Livro</th>
+                                <th>Cliente</th>
+                                <th>Data Empréstimo</th>
+                                <th>Data Devolução</th>
+                                <th>Status</th>
+                                <th class="text-end pe-3">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="emp : ${emprestimos}">
+                                <td class="ps-3" th:text="${emp.id}">1</td>
+                                <td>
+                                    <div class="fw-bold" th:text="${emp.livro.titulo}">Título do Livro</div>
+                                    <small class="text-muted" th:text="'ISBN: ' + ${emp.livro.isbn}">ISBN</small>
+                                </td>
+                                <td th:text="${emp.nomeCliente}">Nome do Cliente</td>
+                                <td th:text="${emp.dataEmprestimo}">01/01/2023</td>
+                                <td th:text="${emp.dataDevolucao} ?: '—'">—</td>
+                                <td>
+                                    <span th:if="${emp.devolvido}" class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Devolvido
+                                    </span>
+                                    <span th:unless="${emp.devolvido}" class="badge bg-warning text-dark">
+                                        <i class="bi bi-clock me-1"></i>Emprestado
+                                    </span>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div th:if="${!emp.devolvido}">
+                                        <button type="button" class="btn btn-sm btn-outline-primary"
+                                            data-bs-toggle="modal" th:data-bs-target="'#returnModal' + ${emp.id}">
+                                            <i class="bi bi-box-arrow-in-down me-1"></i>Devolver
+                                        </button>
+
+                                        <!-- Modal de Devolução -->
+                                        <div class="modal fade text-start" th:id="'returnModal' + ${emp.id}"
+                                            tabindex="-1" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">Confirmar Devolução</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        Deseja registrar a devolução do livro <strong
+                                                            th:text="${emp.livro.titulo}"></strong> por <strong
+                                                            th:text="${emp.nomeCliente}"></strong>?
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-bs-dismiss="modal">Cancelar</button>
+                                                        <a th:href="@{/emprestimos/{id}/devolucao(id=${emp.id})}"
+                                                            class="btn btn-primary">Confirmar Devolução</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span th:if="${emp.devolvido}" class="text-success small fw-bold">
+                                        <i class="bi bi-check-all"></i> Finalizado
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(emprestimos)}">
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    <i class="bi bi-info-circle me-2"></i>Nenhum empréstimo registrado.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/}" class="btn btn-link text-decoration-none p-0">
+                <i class="bi bi-arrow-left me-1"></i>Voltar ao Início
+            </a>
+        </div>
+    </section>
+</body>
+
+</html>
